@@ -1,4 +1,4 @@
-**Sept 28th**
+# Sept 28th
 
 ###  Within /Users/dorota/simple_workflow/simple_workflow/scripts/ i’m testing cwl with running simple workflow with two approaches:
    - `cwl-runner cwl_test.cwl cwl_test_input.yml`
