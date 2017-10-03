@@ -1,3 +1,17 @@
+# Oct 2nd (after meeting with Jakub)
+
+### Running without docker:
+ * it didn't work because FSLDIR was not set properly, the bash script works if `--preserve-entire-environment` is used: `cwl-runner --preserve-entire-environment --tmp-outdir-prefix=/tmp/tmp cwl_bash_test.cwl cwl_bash_test_input.yml`
+
+ * was assuming tha the bash script set everything - ask Satra if this is the proper behaviour
+
+### running with docker
+ * the problem was that the default cwl docker command take user/uid from local machine, i.e. `--user=503:20` and it can't find it (have no idea why the error is during running the workflow and not earlier), we can as for not using the local user name: `cwl-runner --no-match-user cwl_docker_test.cwl cwl_docker_test_input.yml` and it works
+
+* still have no idea how to mount directory with data.
+
+
+
 # Sept 28th
 
 ###  Within /Users/dorota/simple_workflow/simple_workflow/scripts/ i’m testing cwl with running simple workflow with two approaches:
