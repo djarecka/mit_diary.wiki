@@ -75,5 +75,9 @@ with open('/path/to/the/list/url_list.txt') as file:
 
 
 
-
+TEMP:
+datalad create new
+cd new
+mkdir inputs
+datalad install -d . -s my_repo to ...new/inputs
  
