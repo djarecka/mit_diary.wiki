@@ -1,7 +1,20 @@
 # READING
 https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
 
+# Dec 6th 
 
+* if you want input to be in a very specific file:
+```
+requirements:
+  - class: InlineJavascriptRequirement
+  - class: InitialWorkDirRequirement
+    listing:
+      - $(inputs.data_input)
+inputs:
+  data_input:
+    type: File
+
+```
 # Oct 2nd (after meeting with Jakub)
 
 ### Running without docker:
