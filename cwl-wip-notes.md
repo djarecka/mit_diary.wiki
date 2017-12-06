@@ -3,7 +3,7 @@ https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
 
 # Dec 6th 
 
-* if you want input to be in a very specific file:
+* if you want input to be in a working directory you can add `requirements` part with Javascript expressions:
 ```
 requirements:
   - class: InlineJavascriptRequirement
