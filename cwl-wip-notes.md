@@ -1,3 +1,7 @@
+# READING
+https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
+
+
 # Oct 2nd (after meeting with Jakub)
 
 ### Running without docker:
