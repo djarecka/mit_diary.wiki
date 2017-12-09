@@ -1,6 +1,144 @@
 # READING
 https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
 
+# Dec 9th
+
+* example of workflow:
+
+ - the main cwl file, `cwl_workflow.cwl`:
+```
+#!/usr/bin/env cwl-runner
+cwlVersion: v1.0
+class: Workflow
+
+inputs:
+  script_workf: File
+  input_workf: File
+  script_test: File
+  data_ref: File
+  report_txt: string
+
+outputs:
+#  workflowout0:
+#    type: File
+#    outputSource: workflow/output_files_0
+#  workflowout1:
+#    type: File
+#    outputSource: workflow/output_files_1
+  testout:
+    type: File
+    outputSource: test/output_files_report
+
+steps:
+  workflow:
+    run: cwl_mycode.cwl
+    in:
+      script: script_workf
+      input_files_0: input_workf
+    out: [output_files_0, output_files_1]
+
+  test:
+    run: cwl_test.cwl
+    in:
+      script: script_test
+      input_files_out: workflow/output_files_0
+      input_files_ref: data_ref
+      input_files_report: report_txt
+    out: [output_files_report]
+```
+
+- first step, `cwl_mycode.cwl`:
+```
+#!/usr/bin/env cwl-runner
+cwlVersion: v1.0
+class: CommandLineTool
+baseCommand: python
+hints:
+  DockerRequirement:
+    dockerPull: repronim/regtests:2dcf653549f1dd740c2a2b9b4d2ed0d548576e67
+inputs:
+  script:
+    type: File
+    inputBinding:
+      position: 1
+
+  input_files_0:
+    type: File
+    inputBinding:
+      position: 2
+      prefix: -f
+outputs:
+  output_files_0:
+    type: File
+    outputBinding:
+      glob: list_sorted.json
+  output_files_1:
+    type: File
+    outputBinding:
+      glob: sum_list.json
+```
+
+- second step, `cwl_test.cwl`
+```
+#!/usr/bin/env cwl-runner
+cwlVersion: v1.0
+class: CommandLineTool
+baseCommand: python
+
+inputs:
+  script:
+    type: File
+    inputBinding:
+      position: 1
+  input_files_out:
+    type: File
+    inputBinding:
+      position: 2
+      prefix: -out
+  input_files_ref:
+    type: File
+    inputBinding:
+      position: 3
+      prefix: -ref
+  input_files_report:
+    #type: File
+    type: string
+    inputBinding:
+      position: 4
+      prefix: -report
+
+outputs:
+  output_files_report:
+    type: File
+    outputBinding:
+      glob: $(inputs.input_files_report)
+```
+
+- input file, `input_workflow.yml`:
+```script_workf:
+  class: File
+  path: /Users/dorota/regtests/workflows4regtests/basic_examples/sorting_list/workflow/sorting.py
+input_workf:
+  class: File
+  path: /Users/dorota/regtests/workflows4regtests/basic_examples/sorting_list/data_input/list2sort.json
+script_test:
+  class: File
+  path: /Users/dorota/regtests/testing_functions/test_obj_eq.py
+data_ref:
+  class: File
+  path: /Users/dorota/regtests/workflows4regtests/basic_examples/sorting_list/data_ref/list_sorted.json
+```
+ - to run:
+```
+cwl-runner cwl_workflow.cwl input_workflow.yml
+```
+as an output you'll get `raport_test.txt`
+
+### issues:
+* i don't know how to use `input_files_report` as File in `cwl_test.cwl`, so I can have input file, add some lines and return as a modified output. For now I only provide name (string) as an input and workflow create a new file. It's probably a better (more cwl) way of doing it.
+
+
+
 # Dec 6th 
 
 * if you want input to be in a working directory you can add `requirements` part with Javascript expressions:
