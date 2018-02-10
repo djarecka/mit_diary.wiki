@@ -1,5 +1,6 @@
 # READING
 https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
+gatter/scatter: http://www.commonwl.org/v1.0/Workflow.html#WorkflowStep
 
 # Dec 9th
 
