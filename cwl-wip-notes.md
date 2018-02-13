@@ -2,6 +2,12 @@
 https://www.research.manchester.ac.uk/portal/files/57032699/cwl_1.0_intro.pdf
 gatter/scatter: http://www.commonwl.org/v1.0/Workflow.html#WorkflowStep
 
+# Feb 10th
+
+* providing name of docker image as input parameter
+ - wanted to provide as an input to connect generating image with running tests in one workflow, but it looks like this is not possible: https://www.biostars.org/p/263163/
+ - but what about just having one name of docker image? if I scatter from the very beginning would this images be created in the same "system" or they will be independent??
+
 # Dec 9th
 
 * example of workflow:
